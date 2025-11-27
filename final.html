@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI in Medical Treatment</title>
+</head>
+
+<body style="background-color: lightblue;">
+
+
+    <h1>AI in Medical Treatment</h1>
+
+    <!-- Navigation Buttons -->
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('global')">Global AI</button>
+    <button onclick="showSection('punjab')">Punjab AI</button>
+    <button onclick="showSection('tools')">AI Tools</button>
+
+    <!-- TEXTBOX -->
+    <p>Type your name: <input type="text" id="username"></p>
+    <button onclick="greet()">Greet Me</button>
+    <p id="greeting" style="color:blue;"></p>
+
+    <!-- HOME -->
+    <div id="home" style="border:1px solid black; padding:10px; margin:10px;">
+        <h2>Welcome</h2>
+        <p>This webpage explains how AI is used globally.<hr>
+        The World Health Organization (WHO) recognizes that artificial intelligence (AI) has immense potential to transform healthcare. According to WHO, AI can improve diagnosis, support decision-making, and expand access to care in resource-limited settings. However, WHO emphasizes that it must be used in a safe, ethical, and equitable way, backed by strong governance and regulations.</p>
+        <p><a href="https://www.who.int/publications/m/item/artificial-intelligence-for-health?" target="_blank">Visit WHO Website</a></p>
+        <p>Our custom drawing with MS Paint:</p>
+        <img src="https://i.postimg.cc/kG8z9vLw/mydrawing.png" width="250">
+    </div>
+
+    <!-- GLOBAL AI -->
+    <div id="global" style="display:none; border:1px solid black; padding:10px; margin:10px;">
+        <h2>Global AI Trends</h2>
+        <p>AI is used for diagnosis, imaging, and prediction.</p>
+
+        <!-- SIMPLE IMAGE SLIDESHOW -->
+        <img id="slide" src="https://i.postimg.cc/C5khtD7B/Screenshot-2025-11-24-145335.png" width="250">
+        <br><br>
+        <button onclick="nextImage()">Next Image</button>
+        <hr>
+
+        <!-- CLICKABLE YOUTUBE THUMBNAILS -->
+        <p>Watch these videos to learn more about AI in healthcare:</p><br>Click on the Images to play Youtube Videos about AI in Medical.
+
+        <a href="https://www.youtube.com/watch?v=TfkHrvct1hg" target="_blank">
+            <img src="https://img.youtube.com/vi/TfkHrvct1hg/0.jpg" width="400" alt="AI Healthcare Video 1">
+        </a>
+        <p>4 Ways Artificial Intelligence is Transforming Healthcare</p>
+        <br>
+
+        <a href="https://www.youtube.com/watch?v=0BRBPb5Te_w" target="_blank">
+            <img src="https://img.youtube.com/vi/0BRBPb5Te_w/0.jpg" width="400" alt="AI Healthcare Video 2">
+        </a>
+        <p>How AI is Revolutionizing Healthcare: The Future of Medicine</p>
+    </div>
+
+    <!-- PUNJAB AI -->
+    <div id="punjab" style="display:none; border:1px solid black; padding:10px; margin:10px;">
+        <h2>AI in Punjab</h2>
+        <p>Punjab uses AI for heart testing and cancer detection.</p>
+
+        <!-- MULTIPLE IFRAMES -->
+        <iframe src="punjab1.html" width="250" height="250"></iframe>
+        <iframe src="punjab2.html" width="250" height="250"></iframe>
+        <hr><hr><hr>
+    </div>
+
+    <!-- TOOLS SECTION -->
+    <div id="tools" style="display:none; border:1px solid black; padding:10px; margin:10px;">
+        <h2>AI Medical Tools</h2>
+        <p>This image shows AI medical tools using a JavaScript animation.</p>
+        <img id="aiTool" src="https://i.postimg.cc/hvgrHTLt/Screenshot-2025-11-26-230221.png" width="200" style="position:relative;">
+        <br><br>
+        <button onclick="startMove()">Start Animation</button>
+
+        <hr>
+        <p>Other AI tools images:</p>
+        <img src="https://i.postimg.cc/PJ6ctSf6/Screenshot-2025-11-26-230355.png" width="200">
+        <img src="https://i.postimg.cc/GhV7q847/Screenshot-2025-11-26-230824.png" width="200">
+        <img src="https://i.postimg.cc/PJ6ctSf6/Screenshot-2025-11-26-230355.png" width="200">
+        <img src="https://i.postimg.cc/jSY6Dzwq/Screenshot-2025-11-26-230414.png" width="200">
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Show and hide sections
+        function showSection(name) {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("global").style.display = "none";
+            document.getElementById("punjab").style.display = "none";
+            document.getElementById("tools").style.display = "none";
+            document.getElementById(name).style.display = "block";
+        }
+
+        // Textbox greeting
+        function greet() {
+            let name = document.getElementById("username").value;
+            if (name === "") {
+                document.getElementById("greeting").innerText = "Please type your name.";
+            } else {
+                document.getElementById("greeting").innerText = "Hello " + name + "! Welcome to our AI project.";
+            }
+        }
+
+        // ARRAY FOR SLIDESHOW
+        let pictures = [
+            "https://i.postimg.cc/C5khtD7B/Screenshot-2025-11-24-145335.png",
+            "https://i.postimg.cc/9QJWvcdt/Screenshot-2025-11-24-145433.png",
+            "https://i.postimg.cc/0jP2Jn7q/Screenshot-2025-11-24-150552.png"
+        ];
+        let index = 0;
+
+        // Slideshow function
+        function nextImage() {
+            index++;
+            if (index >= pictures.length) { index = 0; }
+            document.getElementById("slide").src = pictures[index];
+        }
+
+        // SIMPLE LOOP ANIMATION
+        function startMove() {
+            let box = document.getElementById("aiTool"); // Correct element id
+            let x = 0;
+            let move = setInterval(function () {
+                x += 2;
+                if (x > 200) { x = 0; }
+                box.style.left = x + "px";
+            }, 30);
+        }
+    </script>
+
+</body>
+</html>
